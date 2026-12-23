@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوابة التلميذ</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div><a class="logo" href="index.html" style="color:#fff;text-decoration:none">منصة الخوارزمي التعليمية</a></div>
+</header>
+<div class="box">
+  <h2>بوابة التلميذ</h2>
+  <input id="code" placeholder="اكتب الكود الشخصي (مثال: 101)">
+  <input id="name" placeholder="اسمك الثلاثي">
+  <button class="btn" onclick="go()">ابدأ</button>
+  <p id="msg" style="color:#c00"></p>
+</div>
+<footer class="footer">جامعة الوادي الجديد — كلية التربية</footer>
+<script src="js/storage.js"></script>
+<script>
+function go() {
+  const c = document.getElementById("code").value.trim();
+  const n = document.getElementById("name").value.trim();
+  const g = Store.groupOf(c);
+  if (!g || !n) { document.getElementById("msg").textContent = "تأكد من الكود والاسم"; return; }
+  sessionStorage.setItem("student", JSON.stringify({ code: c, name: n, group: g }));
+  location.href = "pretest.html";
+}
+</script>
+</body>
+</html>
