@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f7fb;color:#1f2d3d;line-height:1.7}
+.header{position:sticky;top:0;z-index:10;background:#0b3d6e;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:10px}
+.logo{font-size:1.3rem;font-weight:bold}
+.unit{font-size:.85rem;opacity:.9}
+.tools button{background:#ffffff22;border:0;color:#fff;border-radius:8px;padding:6px 10px;margin:0 3px;cursor:pointer;font-size:1rem}
+.hero{background:linear-gradient(135deg,#0b3d6e,#1b8ad3);color:#fff;text-align:center;padding:50px 20px}
+.hero h1{margin:0 0 10px}
+.hero p{max-width:700px;margin:auto}
+.portals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:1000px;margin:30px auto;padding:0 16px}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 3px 10px #0001;text-align:center;text-decoration:none;color:inherit;transition:.2s}
+.card:hover{transform:translateY(-4px)}
+.card .ic{font-size:2.4rem}
+.card h3{margin:8px 0}
+.footer{background:#0b3d6e;color:#fff;text-align:center;padding:16px;font-size:.85rem}
+.box{max-width:480px;margin:40px auto;background:#fff;padding:26px;border-radius:14px;box-shadow:0 3px 10px #0001}
+input,button.btn{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccd;font-size:1rem}
+button.btn{background:#1b8ad3;color:#fff;border:0;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff}
+td,th{border:1px solid #dde;padding:8px;text-align:center}
