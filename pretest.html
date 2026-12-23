@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاختبار القبلي</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div><a class="logo" href="index.html" style="color:#fff;text-decoration:none">منصة الخوارزمي التعليمية</a></div>
+</header>
+<div class="box">
+  <h2>الاختبار القبلي</h2>
+  <p>الوقت المتبقي: <b id="t">40:00</b></p>
+  <p>هنا تُضاف أسئلة التفكير الرياضي (20) والوعي المعلوماتي (10).</p>
+  <input id="m" type="number" placeholder="درجة التفكير الرياضي (تجريبي)">
+  <input id="i" type="number" placeholder="درجة الوعي المعلوماتي (تجريبي)">
+  <button class="btn" onclick="fin()">اعتماد الإجابات</button>
+</div>
+<footer class="footer">جامعة الوادي الجديد — كلية التربية</footer>
+<script src="js/storage.js"></script>
+<script>
+const s = JSON.parse(sessionStorage.getItem("student") || "null");
+if (!s) location.href = "student.html";
+let sec = 2400;
+const st = Date.now();
+setInterval(() => {
+  sec--;
+  document.getElementById("t").textContent =
+    String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  if (sec <= 0) fin();
+}, 1000);
+function fin() {
+  const r = Object.assign({}, s, {
+    type: "قبلي",
+    mathScore: +document.getElementById("m").value || 0,
+    infoScore: +document.getElementById("i").value || 0,
+    duration: Math.round((Date.now() - st) / 1000)
+  });
+  Store.save(r);
+  Store.exportOne(r);
+  alert("تم حفظ النتيجة وتنزيل ملفها");
+  location.href = "index.html";
+}
+</script>
+</body>
+</html>
