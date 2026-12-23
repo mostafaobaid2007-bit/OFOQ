@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوابة الباحث</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div><a class="logo" href="index.html" style="color:#fff;text-decoration:none">منصة الخوارزمي التعليمية</a></div>
+</header>
+<div class="box" id="lock">
+  <h2>بوابة الباحث</h2>
+  <input id="pw" type="password" placeholder="الرمز السري">
+  <button class="btn" onclick="unlock()">دخول</button>
+</div>
+<div id="panel" style="display:none;max-width:900px;margin:20px auto;padding:0 12px">
+  <h2>لوحة النتائج</h2>
+  <input type="file" id="f" multiple accept=".json">
+  <button class="btn" onclick="Store.importFiles(document.getElementById('f').files, draw)">استيراد ملفات النتائج</button>
+  <button class="btn" onclick="dl()">تصدير CSV لـ SPSS</button>
+  <table id="tb"></table>
+</div>
+<footer class="footer">جامعة الوادي الجديد — كلية التربية</footer>
+<script src="js/storage.js"></script>
+<script>
+function unlock() {
+  if (document.getElementById("pw").value === "2026") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("panel").style.display = "block";
+    draw();
+  }
+}
+function draw() {
+  const a = Store.all();
+  document.getElementById("tb").innerHTML =
+    "<tr><th>الكود</th><th>الاسم</th><th>المجموعة</th><th>النوع</th><th>تفكير</th><th>وعي</th></tr>" +
+    a.map(r => `<tr><td>${r.code}</td><td>${r.name}</td><td>${r.group}</td><td>${r.type}</td><td>${r.mathScore}</td><td>${r.infoScore}</td></tr>`).join("");
+}
+function dl() {
+  const b = new Blob([Store.csv()], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = "results.csv";
+  a.click();
+}
+</script>
+</body>
+</html>
