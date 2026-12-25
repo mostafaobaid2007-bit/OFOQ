@@ -3,51 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منصة الخوارزمي التعليمية</title>
+<title>الخوارزمي — بيئة تعلم إلكترونية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#293241;--main:#3d5a80;--accent:#e0a96d;--accent-soft:#fbf0e2;--line:#d9e1ee;--muted:#6c7a8f}
+:root{--dark:#0b3c3a;--main:#11776e;--gold:#d9982b;--soft:#fff3df;--muted:#6b7f7c}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#f4f6fb 0%,#eaf0f8 100%);color:var(--ink);text-align:center;line-height:1.8;min-height:100vh}
-.wrap{max-width:560px;margin:0 auto;padding:28px 18px 70px}
-.uni{color:var(--muted);font-size:.95rem;margin-bottom:10px}
-.logo{width:150px;height:170px;margin:10px auto 0}
-h1{font-size:3.4rem;margin:6px 0 0;color:var(--main);font-weight:800}
-.sep{display:flex;align-items:center;justify-content:center;margin:14px auto;width:80%}
-.sep span{flex:1;height:2px;background:var(--line)}
-.sep i{width:14px;height:14px;background:var(--accent);transform:rotate(45deg);margin:0 8px;border-radius:3px}
-.desc{font-size:1.12rem;margin:10px 0 22px;color:#3b4a60}
-.lbl{color:#b98245;font-size:.9rem;margin:18px 0 6px;font-weight:bold}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:12px 16px;margin:10px 0;box-shadow:0 4px 14px #3d5a8012}
-.card b{display:block;font-size:1.1rem}
-.card small{color:var(--muted)}
-.name{font-size:1.2rem;font-weight:bold}
-.pill{display:inline-block;background:var(--accent-soft);border:1.5px solid #f0d6b3;color:#9a6a30;border-radius:30px;padding:10px 26px;margin:18px 0;font-weight:bold}
-.enter{display:block;background:var(--main);color:#fff;border-radius:28px;padding:16px;font-size:1.2rem;font-weight:bold;text-decoration:none;margin-top:10px;box-shadow:0 6px 16px #3d5a8040}
-.enter:hover{background:#34506f}
+body{margin:0;min-height:100vh;font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#f7f9f3 0%,#eef4ec 100%);color:var(--dark);text-align:center;line-height:1.8}
+.wrap{max-width:520px;margin:0 auto;padding:30px 18px 60px}
+.logo{width:120px;height:140px;margin:0 auto 10px;border:9px solid var(--dark);border-bottom-width:12px;border-radius:70px 70px 6px 6px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:4.2rem;color:var(--gold);font-weight:800}
+h1{font-size:4rem;font-weight:800;margin:6px 0 0;line-height:1.3}
+.line{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 16px}
+.line i{height:2px;width:120px;background:#d8c28a}
+.line b{width:14px;height:14px;background:var(--gold);transform:rotate(45deg)}
+.sub{font-size:1.2rem;color:#2e5d59;margin-bottom:4px}
+.for{font-size:1.05rem;color:var(--muted);margin-bottom:18px}
+.lbl{color:#a9741c;font-weight:bold;margin:14px 0 6px}
+.card{background:#fff;border:1.5px solid #dbe8e3;border-radius:24px;padding:12px 16px;margin:10px 0}
+.card b{display:block;font-size:1.2rem}
+.card small{color:var(--muted);font-size:.98rem}
+.name{font-size:1.25rem;font-weight:bold;margin:2px 0 12px}
+.tag{display:inline-block;background:var(--soft);border:1.5px solid #f0d6a0;color:#8a5d12;border-radius:30px;padding:9px 26px;font-weight:bold;margin-bottom:22px}
+.enter{display:block;background:var(--main);color:#fff;text-decoration:none;border-radius:34px;padding:18px;font-size:1.3rem;font-weight:bold;box-shadow:0 10px 22px #11776e45;transition:transform .15s}
+.enter:hover{transform:scale(1.03)}
+.vid{display:block;width:100%;margin-top:14px;background:#fff;color:var(--main);border:2.5px solid var(--main);border-radius:34px;padding:15px;font-family:inherit;font-size:1.15rem;font-weight:bold;cursor:pointer}
+.vid:hover{background:#e6f3f1}
+
+#vm{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#0b3c3a,#11776e);z-index:50;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff}
+#sl{width:100%;max-width:520px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.s-ic{font-size:5rem;animation:pop .6s}
+.s-tx{font-size:1.7rem;font-weight:800;line-height:1.8;margin-top:12px;animation:fade .8s}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#pg{width:100%;max-width:520px;height:6px;background:#ffffff40;border-radius:6px;margin:18px 0;overflow:hidden}
+#pb{height:100%;width:0;background:var(--gold)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ctl button{background:#fff;color:var(--dark);border:0;border-radius:20px;padding:10px 20px;font-family:inherit;font-size:1rem;font-weight:bold;cursor:pointer}
+.ctl button.x{background:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="uni">جامعة الوادي الجديد — كلية التربية</div>
-  <svg class="logo" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
-    <path d="M25 140V70a50 50 0 0 1 100 0v70z" fill="#fff" stroke="#3d5a80" stroke-width="12"/>
-    <rect x="14" y="140" width="122" height="12" rx="6" fill="#3d5a80"/>
-    <text x="75" y="115" font-size="70" text-anchor="middle" fill="#e0a96d" font-family="Arial">π</text>
-  </svg>
+  <div class="logo">∑</div>
   <h1>الخوارزمي</h1>
-  <div class="sep"><span></span><i></i><span></span></div>
-  <div class="desc"البيئة تعلم إلكترونية لتنمية مهارات الوعي المعلوماتي والتفكيرالرياضياتي<br>لتلاميذ الصف الرابع الابتدائي</div>
+  <div class="line"><i></i><b></b><i></i></div>
+  <div class="sub">بيئة تعلم إلكترونية لتنمية مهارات التفكير الرياضياتي والوعي المعلوماتي</div>
+  <div class="for">لتلاميذ الصف الرابع الابتدائي</div>
 
   <div class="lbl">إشراف</div>
-  <div class="card"><b>أ.د. محمد سعد الدين</b><small>أستاذ تكنولوجيا التعليم ورئيس القسم</small></div>
-  <div class="card"><b>د.وسام محمد محمود</b><small>مدرس بقسم مناهج وطرق تدريس الرياضيات</small></div>
+  <div class="card"><b>أ.د. محمد سعد الدين</b><small>أستاذ تكنولوجيا التعليم — جامعة الوادي الجديد</small></div>
+  <div class="card"><b>د. وسام محمد محمود</b><small>مدرس بقسم مناهج وطرق تدريس الرياضيات — جامعة الوادي الجديد</small></div>
 
   <div class="lbl">إعداد</div>
   <div class="name">مصطفى عبيد محمد عبد الرحمن</div>
-
-  <div class="pill">الصف الرابع الابتدائي — الوحدة الرابعة</div>
+  <div class="tag">الصف الرابع الابتدائي</div>
 
   <a class="enter" href="home.html">الدخول إلى منصة الخوارزمي</a>
+  <button class="vid" type="button" id="vb">🎬 الفيديو الترحيبي</button>
 </div>
+
+<div id="vm">
+  <div id="sl"></div>
+  <div id="pg"><div id="pb"></div></div>
+  <div class="ctl">
+    <button type="button" id="pp">⏸ إيقاف</button>
+    <button type="button" id="rp">↻ إعادة</button>
+    <button type="button" class="x" id="cl">إغلاق ✖</button>
+  </div>
+  <audio id="au" src="media/khwarizmi_grade4_welcome.wav" preload="auto"></audio>
+</div>
+
+<script>
+var slides=[
+ ['🌟','أهلًا يا أبطال الصف الرابع!',0],
+ ['👋','مرحبًا بكم في منصة الخوارزمي.',.18],
+ ['🔑','أدخل الكود الخاص بك، وانطلق معنا في رحلة ممتعة في عالم الرياضيات.',.37],
+ ['🚀','الخوارزمي… نفكر، نكتشف، ونبدع!',.81]
+];
+var vm=document.getElementById('vm'),sl=document.getElementById('sl'),pb=document.getElementById('pb'),au=document.getElementById('au'),pp=document.getElementById('pp');
+var cur=-1;
+function show(n){
+  if(n===cur)return;cur=n;
+  sl.innerHTML='<div class="s-ic">'+slides[n][0]+'</div><div class="s-tx">'+slides[n][1]+'</div>';
+}
+function which(f){var n=0;for(var k=0;k<slides.length;k++)if(f>=slides[k][2])n=k;return n}
+au.ontimeupdate=function(){
+  if(!au.duration)return;
+  var f=au.currentTime/au.duration;
+  pb.style.width=(f*100)+'%';
+  show(which(f));
+};
+au.onended=function(){pp.textContent='▶ تشغيل'};
+function start(){
+  cur=-1;show(0);pb.style.width='0';
+  au.currentTime=0;
+  var p=au.play();
+  if(p&&p.catch)p.catch(function(){pp.textContent='▶ تشغيل'});
+  pp.textContent='⏸ إيقاف';
+}
+document.getElementById('vb').onclick=function(){vm.style.display='flex';start()};
+pp.onclick=function(){
+  if(au.paused){au.play();pp.textContent='⏸ إيقاف'}else{au.pause();pp.textContent='▶ تشغيل'}
+};
+document.getElementById('rp').onclick=start;
+document.getElementById('cl').onclick=function(){au.pause();vm.style.display='none'};
+</script>
 </body>
 </html>
