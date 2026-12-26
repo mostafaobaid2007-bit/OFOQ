@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابات منصة الخوارزمي</title>
+<style>
+:root{--ink:#293241;--main:#3d5a80;--main-soft:#e3eaf4;--accent:#e0a96d;--accent-soft:#fbf0e2;--line:#d9e1ee;--muted:#6c7a8f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#f4f6fb 0%,#eaf0f8 100%);color:var(--ink);text-align:center;line-height:1.8;min-height:100vh}
+.top{background:var(--main);color:#fff;padding:14px 16px;font-weight:bold;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
+.top a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:normal}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 110px}
+#hello{font-size:1.7rem;color:var(--main);font-weight:bold;margin:6px 0 2px}
+.sub{color:var(--muted);margin-bottom:16px}
+.gate{background:#fff;border:1.5px solid var(--line);border-radius:22px;margin:14px 0;box-shadow:0 4px 14px #3d5a8012;overflow:hidden;opacity:0;transform:translateY(18px);animation:up .5s forwards;transition:transform .2s,box-shadow .2s,border-color .2s}
+.gate:nth-of-type(1){animation-delay:.05s}
+.gate:nth-of-type(2){animation-delay:.15s}
+.gate:nth-of-type(3){animation-delay:.25s}
+.gate:nth-of-type(4){animation-delay:.35s}
+@keyframes up{to{opacity:1;transform:none}}
+.gate:hover{transform:translateY(-3px);box-shadow:0 10px 22px #3d5a8026}
+.gate.open{border-color:var(--main)}
+.gh{width:100%;background:none;border:0;padding:18px;font-family:inherit;font-size:1.15rem;font-weight:bold;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gh .ic{font-size:1.8rem;transition:transform .3s}
+.gate:hover .ic{transform:scale(1.2) rotate(-6deg)}
+.gh .tx{flex:1;text-align:right}
+.gh small{display:block;color:var(--muted);font-weight:normal;font-size:.88rem}
+.gh .ar{transition:transform .3s;color:var(--main)}
+.gate.open .ar{transform:rotate(180deg)}
+.gb{max-height:0;overflow:hidden;transition:max-height .35s ease;background:var(--main-soft);text-align:right}
+.gb p{margin:0;padding:14px 18px 6px}
+.go{display:inline-block;background:var(--main);color:#fff;text-decoration:none;border-radius:16px;padding:10px 26px;margin:8px 18px 16px;font-weight:bold;transition:transform .15s,background .2s}
+.go:hover{background:#34506f;transform:scale(1.05)}
+.fact{background:var(--accent-soft);border:1.5px solid #f0d6b3;border-radius:20px;padding:14px 16px;margin:22px 0}
+.fact b{color:#9a6a30}
+.fact button{background:var(--accent);color:#3a2a10;border:0;border-radius:14px;padding:8px 18px;margin-top:8px;cursor:pointer;font-family:inherit;font-weight:bold;transition:transform .15s}
+.fact button:hover{transform:scale(1.06)}
+#ft{transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gate{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><span>منصة الخوارزمي التعليمية</span><a href="index.html">← الصفحة الأولى</a></div>
+<div class="wrap">
+  <div id="hello">أهلًا بكم في منصة الخوارزمي</div>
+  <div id="greet" class="sub"></div>
+  <div class="sub">اضغط على بوابتك لتعرف المزيد ثم ادخل</div>
+
+  <div class="gate">
+    <button class="gh" type="button"><span class="ic">🎒</span><span class="tx">بوابة التلميذ<small>الدخول بالكود الشخصي</small></span><span class="ar">▼</span></button>
+    <div class="gb"><p>اكتب الكود الذي أعطاك إياه المعلم، وابدأ بالاختبار القبلي ثم الدروس.</p><a class="go" href="student.html">ادخل ←</a></div>
+  </div>
+
+  <div class="gate">
+    <button class="gh" type="button"><span class="ic">📊</span><span class="tx">بوابة الباحث<small>النتائج والتحليل الإحصائي</small></span><span class="ar">▼</span></button>
+    <div class="gb"><p>عرض النتائج والمتوسطات والانحراف المعياري، وتصدير البيانات. تحتاج رمز الباحث.</p><a class="go" href="researcher.html">ادخل ←</a></div>
+  </div>
+
+  <div class="gate">
+    <button class="gh" type="button"><span class="ic">⚖️</span><span class="tx">المحكّمون والمشرفون<small>معاينة النسخ الأربع</small></span><span class="ar">▼</span></button>
+    <div class="gb"><p>معاينة النسخ الأربع للمنصة والاطلاع على المحتوى والتصميم.</p><a class="go" href="judges.html">ادخل ←</a></div>
+  </div>
+
+  <div class="gate">
+    <button class="gh" type="button"><span class="ic">👩‍🏫</span><span class="tx">بوابة المعلم<small>دليل المعلم وجدول التوزيع</small></span><span class="ar">▼</span></button>
+    <div class="gb"><p>دليل استخدام المنصة مع التلاميذ وجدول توزيع الأكواد على المجموعات.</p><a class="go" href="teacher.html">ادخل ←</a></div>
+  </div>
+
+  <div class="fact">
+    <b>💡 هل تعلم؟</b>
+    <div id="ft"></div>
+    <button type="button" id="nf">معلومة أخرى</button>
+  </div>
+</div>
+
+<script>
+var h=new Date().getHours();
+document.getElementById('greet').textContent=(h>=5&&h<12?'صباح الخير ☀️':h>=12&&h<18?'مساء النور 🌤️':'مساء الخير 🌙')+'، يسعدنا وجودك معنا';
+
+var gates=document.querySelectorAll('.gate');
+gates.forEach(function(g){
+  g.querySelector('.gh').onclick=function(){
+    var isOpen=g.classList.contains('open');
+    gates.forEach(function(x){x.classList.remove('open');x.querySelector('.gb').style.maxHeight=0});
+    if(!isOpen){g.classList.add('open');var b=g.querySelector('.gb');b.style.maxHeight=b.scrollHeight+'px'}
+  };
+});
+
+var facts=[
+ 'مساحة المستطيل = الطول × العرض، وتقاس بوحدات مربعة مثل سم².',
+ 'محيط أي شكل هو مجموع أطوال أضلاعه، أي المسافة حوله.',
+ 'المربع مستطيل أضلاعه الأربعة متساوية، فمساحته = الضلع × الضلع.',
+ 'محيط المربع = 4 × طول الضلع.',
+ 'لو ضاعفت طول المستطيل مع ثبات عرضه، تتضاعف مساحته أيضًا.',
+ 'نقيس الطول بالسنتيمتر (سم)، ونقيس المساحة بالسنتيمتر المربع (سم²).'
+];
+var fi=-1,ft=document.getElementById('ft');
+function nextFact(){
+  var n;do{n=Math.floor(Math.random()*facts.length)}while(n===fi);
+  fi=n;ft.style.opacity=0;
+  setTimeout(function(){ft.textContent=facts[fi];ft.style.opacity=1},200);
+}
+document.getElementById('nf').onclick=nextFact;
+nextFact();
+</script>
+<script src="js/helper.js"></script>
+</body>
+</html>
